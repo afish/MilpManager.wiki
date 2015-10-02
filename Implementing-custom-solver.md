@@ -24,7 +24,56 @@ What's more, `CplexVariable` has other properties necessary to save and load mod
 * `public CplexIndex Index { get; set; }` — this is internal index of a variable in CPLEX solver
 These two properties are necessary to implement operations using CPLEX solver. Since every solver uses different API, it is you who needs to take care of implementing the details.
 
-# Implementing interfaces
+
+
+
+# Method 1: Using base implementations
+As you can see, there are quite a few methods which needs to be implemented by your solver. Since you probably don't need to override every single piece of logic, it might be a good idea to inherit from existing implementation and override only things you need to take care by yourself.
+There are two base classes: `BaseMilpManager` and `BaseMilpSolver`. I recommend inheriting from the latter. After that you need to provide the following methods:
+
+###`protected abstract IVariable InternalFromConstant(string name, int value, Domain domain)`
+###`protected abstract IVariable InternalFromConstant(string name, double value, Domain domain)`
+These two methods are called for creating constant values. Solver takes care of setting domain, name, value, etc. You only need to initialize your internal structures and return variable representing the value.
+
+###`protected abstract IVariable InternalCreate(string name, Domain domain)`
+This method is called by the solver when you need to create variable. You don't need to set name or domain, you just need to create variable in your solver.
+
+###`protected abstract IVariable InternalSumVariables(IVariable first, IVariable second, Domain domain)`
+###`protected abstract IVariable InternalNegateVariable(IVariable variable, Domain domain)`
+###`protected abstract IVariable InternalMultiplyVariableByConstant(IVariable variable, IVariable constant, Domain domain)`
+###`protected abstract IVariable InternalDivideVariableByConstant(IVariable variable, IVariable constant, Domain domain)`
+These methods are called for particular basic calculations. Just like before, you don't need to take care of setting constant values, domains etc. All you need to do is to perform actual calculation and return the result.
+
+###`protected abstract object GetObjectsToSerialize()`
+This method is called during serialization. You can return any object you want to be serialized using `BinarySerializer`. Of course, make sure that the object you return is marked as `Serializable`.
+
+###`public abstract void SaveModelToFile(string modelPath)`
+In this method you need to export problem to a file.
+
+###`protected abstract void InternalDeserialize(object o)`
+This method is called during deserialization. `o` represents object which you returned in `GetObjectsToSerialize`.
+
+###`protected abstract void InternalLoadModelFromFile(string modelPath)`
+This method is called when loading problem from file. In here you only need to load problem, you can set all your internal structures in `InternalDeserialize`.
+
+###`protected abstract void InternalAddGoal(string name, IVariable operation)`
+Method responsible for adding goal.
+
+###`public abstract void Solve()`
+###`public abstract double GetValue(IVariable variable)`
+###`public abstract SolutionStatus GetStatus()`
+These methods are responsible for solving problem, getting its status, and returning values.
+
+As you can see, most of logic is implemented by the base class. However, if you want to override any method, you can do it easily. Please be careful and try to not break existing logic.
+
+## How do I override calculator?
+
+In base class you can find dictionaries for all operations. Simply modify the value for given key and add any calculator you want. All calculators are public and non-sealed so you can inherit from them and override logic you want.
+
+
+
+
+# Method 2: Implementing interfaces
 
 There are two interfaces which you can utilize to implement your solver. First one is `IMilpManager` interface and gives abstraction for the following things:
 
@@ -141,43 +190,7 @@ This method should return the status of a solution (whether it is feasible, opti
 
 Since there are very different solvers and every one of them uses different API and different algorithms, it is hard to come up with universal API for all of them. These methods give only basic control over the solver, so it might be a good idea to give your user an option to access the solver directly so it can obtain all needed values.
 
-# Using base implementations
-As you can see, there are quite a few methods which needs to be implemented by your solver. Since you probably don't need to override every single piece of logic, it might be a good idea to inherit from existing implementation and override only things you need to take care by yourself.
-There are two base classes: `BaseMilpManager` and `BaseMilpSolver`. I recommend inheriting from the latter. After that you need to provide the following methods:
+## How do I use existing calculator?
 
-###`protected abstract IVariable InternalFromConstant(string name, int value, Domain domain)`
-###`protected abstract IVariable InternalFromConstant(string name, double value, Domain domain)`
-These two methods are called for creating constant values. Solver takes care of setting domain, name, value, etc. You only need to initialize your internal structures and return variable representing the value.
-
-###`protected abstract IVariable InternalCreate(string name, Domain domain)`
-This method is called by the solver when you need to create variable. You don't need to set name or domain, you just need to create variable in your solver.
-
-###`protected abstract IVariable InternalSumVariables(IVariable first, IVariable second, Domain domain)`
-###`protected abstract IVariable InternalNegateVariable(IVariable variable, Domain domain)`
-###`protected abstract IVariable InternalMultiplyVariableByConstant(IVariable variable, IVariable constant, Domain domain)`
-###`protected abstract IVariable InternalDivideVariableByConstant(IVariable variable, IVariable constant, Domain domain)`
-These methods are called for particular basic calculations. Just like before, you don't need to take care of setting constant values, domains etc. All you need to do is to perform actual calculation and return the result.
-
-###`protected abstract object GetObjectsToSerialize()`
-This method is called during serialization. You can return any object you want to be serialized using `BinarySerializer`. Of course, make sure that the object you return is marked as `Serializable`.
-
-###`public abstract void SaveModelToFile(string modelPath)`
-In this method you need to export problem to a file.
-
-###`protected abstract void InternalDeserialize(object o)`
-This method is called during deserialization. `o` represents object which you returned in `GetObjectsToSerialize`.
-
-###`protected abstract void InternalLoadModelFromFile(string modelPath)`
-This method is called when loading problem from file. In here you only need to load problem, you can set all your internal structures in `InternalDeserialize`.
-
-###`protected abstract void InternalAddGoal(string name, IVariable operation)`
-Method responsible for adding goal.
-
-###`public abstract void Solve()`
-###`public abstract double GetValue(IVariable variable)`
-###`public abstract SolutionStatus GetStatus()`
-These methods are responsible for solving problem, getting its status, and returning values.
-
-As you can see, most of logic is implemented by the base class. However, if you want to override any method, you can do it easily. Please be careful and try to not break existing logic.
-
-
+Calculators for all operations and constraints are public and non-sealed. They also have no dependencies, basically they are pocos with some logic. In order to use a calculator you only need to create it using `new` and you are good to go.
+If you want to override some logic, you can inherit from any calculator you want.
