@@ -5,6 +5,7 @@ In order to implement custom solver using MilpManager you can either implement e
 * Using CPLEX .NET API: https://github.com/afish/CplexMilpSolver
 * Using P/Invoke bindings for LpSolve: https://github.com/afish/LpSolveMilpSolver
 * Using Google or-tools wrapper for linear solver: https://github.com/afish/OrToolsMilpSolver
+* Using Gurobi .NET API: https://github.com/afish/GurobiMilpSolver
 
 # General idea
 
