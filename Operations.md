@@ -342,7 +342,7 @@ manager.Operation(OperationType.IsGreaterOrEqual, a, b);
 ```
 
 ## Details
-Accepts exactly two arguments. Returns true when `a` is greater or equal than `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value.
+Accepts exactly two arguments. Returns true when `a` is greater or equal than `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value. Uses solver epsilon to compare real numbers only when needed.
 
 
 
@@ -363,7 +363,7 @@ manager.Operation(OperationType.IsGreaterThan, a, b);
 ```
 
 ## Details
-Accepts exactly two arguments. Returns true when `a` is greater than `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value.
+Accepts exactly two arguments. Returns true when `a` is greater than `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value. Uses solver epsilon to compare real numbers only when needed.
 
 
 
@@ -384,7 +384,7 @@ manager.Operation(OperationType.IsLessOrEqual, a, b);
 ```
 
 ## Details
-Accepts exactly two arguments. Returns true when `a` is less or equal than `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value.
+Accepts exactly two arguments. Returns true when `a` is less or equal than `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value. Uses solver epsilon to compare real numbers only when needed.
 
 
 
@@ -405,7 +405,7 @@ manager.Operation(OperationType.IsLessThan, a, b);
 ```
 
 ## Details
-Accepts exactly two arguments. Returns true when `a` is less than `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value.
+Accepts exactly two arguments. Returns true when `a` is less than `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value. Uses solver epsilon to compare real numbers only when needed.
 
 
 
@@ -426,7 +426,7 @@ manager.Operation(OperationType.IsEqual, a, b);
 ```
 
 ## Details
-Accepts exactly two arguments. Returns true when `a` is equal to `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value.
+Accepts exactly two arguments. Returns true when `a` is equal to `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value. Uses solver epsilon to compare real numbers only when needed.
 
 
 
@@ -447,7 +447,7 @@ manager.Operation(OperationType.IsNotEqual, a, b);
 ```
 
 ## Details
-Accepts exactly two arguments. Returns true when `a` is not equal to `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value.
+Accepts exactly two arguments. Returns true when `a` is not equal to `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value. Uses solver epsilon to compare real numbers only when needed.
 
 
 

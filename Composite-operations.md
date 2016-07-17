@@ -5,6 +5,13 @@ Currently there are implemented the following composite operations:
 * Selection sort
 * Counting sort
 * Loop
+* Approximation
+* Is lexicographical greater or equal
+* Is lexicographical greater than
+* Is lexicographical less or equal
+* Is lexicographical less than
+* Is lexicographical equal
+* Is lexicographical not equal
 
 ***
 
@@ -147,7 +154,7 @@ Result is a collection of arguments and one more variable at the end, representi
 ## Example: Finding closes sum of consecutive integers
 We want to sum consecutive integer `1+2+...+n` and find the sum which is as close to `19` as possible. We allow at most `10` iterations (so the total sum will not exceed `1+2+...+10`). The following code represents the solution:
 ```
-IMilpSolver manager;
+IMilpManager manager;
 // At start our sum is equal to zero
 IVariable sum = manager.FromConstant(0);
 
@@ -206,8 +213,8 @@ IMilpManager manager;
 IVariable decreasing = manager.FromConstant(18);
 // Second variable (going up)
 IVariable increasing = manager.FromConstant(0);
-// Multiplier in every setp
-IVariable two = solver.FromConstant(2);
+// Multiplier in every set
+IVariable two = manager.FromConstant(2);
 
 IVariable[] results = manager.CompositeOperation(CompositeOperationType.Loop, new LoopParameters
 {
@@ -229,7 +236,7 @@ decreasing = results[0];
 increasing = results[1];
 
 // Now we want to make sure that they meet somewhere in between
-IVariable areEqual = decreasing.Operation(OperationType.IsEqual, increasing).Set(ConstraintType.Equal, solver.FromConstant(1));
+IVariable areEqual = decreasing.Operation(OperationType.IsEqual, increasing).Set(ConstraintType.Equal, manager.FromConstant(1));
 
 // If you would try to solve the problem, the loop would take as many steps as it is required (but no more than 10) to make `increasing == decreasing`
 // In our example it would be:
@@ -248,5 +255,236 @@ for(int i=0;i<=10;++i){
     }
 }
 ```
+
+***
+
+# Approximation
+Approximates function using linear functions in the given points
+
+## Usage
+```
+IMilpManager manager;
+IVariable x;
+...
+IEnumerable<IVariable> y = a.CompositeOperation(CompositeOperationType.Approximation, new ApproximateParameters{
+	Function = argument => 2 - argument*argument,
+	FunctionDescription = "2-x^2",
+	Arguments = new []{0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0}
+});
+or
+IEnumerable<IVariable> y = manager.CompositeOperation(CompositeOperationType.Approximation, new ApproximateParameters{
+	Function = argument => 2 - argument*argument,
+	FunctionDescription = "2-x^2",
+	Arguments = new []{0.0, 0.3, 0.6, 1.0}
+}, x);
+```
+
+## Details
+First, for every given argument a function value is calculated. Next, for every consecutive pair of arguments a linear function is calculated and constraints are added so the given variable will have value matching on of these segments. Finally, variable representing function value is returned.
+Example: snippet above approximates function `f(x)=2-x^2` in the range [0; 1] using four points: 0.0, 0.3, 0.6, 1.0. First, values in these points are calculated:
+* f(0.0) = 2 - 0^2 = 2
+* f(0.3) = 2 - 0.3^2 = 1.991
+* f(0.6) = 2 - 0.6^2 = 1.64
+* f(1.0) = 2 - 1^2 = 1
+Next, linear functions are calculated. First segment's ends are (0.0; 0.0) and (0.3; 1.991). Second segment's ends are (0.3; 1.991) and (0.6; 1.64). Third segment's ends are (0.6; 1.64) and (1.0; 1.0).
+Finally, constraints are added so variable `x` passed to calculator will be in range [0.0; 1.0]. Returned variable will take value approximating `2-x^2` for variable `x` from one of three segments.
+
+***
+
+# Is lexicographical greater or equal
+Answers whether one Sequence of variables is lexicographical greater or equal to the other one.
+
+## Usage
+```
+IMilpManager manager;
+IVariable x0, x1, x2;
+IVariable y0, y1, y2;
+...
+IVariable[] result = solver.CompositeOperation(
+	CompositeOperationType.IsLexicographicalGreaterOrEqual, 
+	new LexicographicalCompareParameters
+	{
+		Pattern = new[] { y0, y1, y2 }
+	}, 
+	new[] { x0, x1, x2 }
+);
+or
+IVariable[] result = x0.CompositeOperation(
+	CompositeOperationType.IsLexicographicalGreaterOrEqual, 
+	new LexicographicalCompareParameters
+	{
+		Pattern = new[] { y0, y1, y2 }
+	}, 
+	new[] { x1, x2 }
+);
+```
+
+## Details
+Performs lexicographical comparison. Sequence is lexicographical greater or equal to the other one if they are equal or there exists j for which for all i < j element x_i is equal to y_i, and x_j > y_j;
+
+***
+
+# Is lexicographical greater than
+Answers whether one Sequence of variables is lexicographical greater than the other one.
+
+## Usage
+```
+IMilpManager manager;
+IVariable x0, x1, x2;
+IVariable y0, y1, y2;
+...
+IVariable[] result = solver.CompositeOperation(
+	CompositeOperationType.IsLexicographicalGreaterThan, 
+	new LexicographicalCompareParameters
+	{
+		Pattern = new[] { y0, y1, y2 }
+	}, 
+	new[] { x0, x1, x2 }
+);
+or
+IVariable[] result = x0.CompositeOperation(
+	CompositeOperationType.IsLexicographicalGreaterThan, 
+	new LexicographicalCompareParameters
+	{
+		Pattern = new[] { y0, y1, y2 }
+	}, 
+	new[] { x1, x2 }
+);
+```
+
+## Details
+Performs lexicographical comparison. Sequence is lexicographical greater than the other one if there exists j for which for all i < j element x_i is equal to y_i, and x_j > y_j;
+
+***
+
+# Is lexicographical less than
+Answers whether one Sequence of variables is lexicographical less than the other one.
+
+## Usage
+```
+IMilpManager manager;
+IVariable x0, x1, x2;
+IVariable y0, y1, y2;
+...
+IVariable[] result = solver.CompositeOperation(
+	CompositeOperationType.IsLexicographicalLessThan, 
+	new LexicographicalCompareParameters
+	{
+		Pattern = new[] { y0, y1, y2 }
+	}, 
+	new[] { x0, x1, x2 }
+);
+or
+IVariable[] result = x0.CompositeOperation(
+	CompositeOperationType.IsLexicographicalLessThan, 
+	new LexicographicalCompareParameters
+	{
+		Pattern = new[] { y0, y1, y2 }
+	}, 
+	new[] { x1, x2 }
+);
+```
+
+## Details
+Performs lexicographical comparison. Sequence is lexicographical less than the other one if there exists j for which for all i < j element x_i is equal to y_i, and x_j < y_j;
+
+***
+
+# Is lexicographical less or equal
+Answers whether one Sequence of variables is lexicographical less or equal to the other one.
+
+## Usage
+```
+IMilpManager manager;
+IVariable x0, x1, x2;
+IVariable y0, y1, y2;
+...
+IVariable[] result = solver.CompositeOperation(
+	CompositeOperationType.IsLexicographicalLessOrEqual, 
+	new LexicographicalCompareParameters
+	{
+		Pattern = new[] { y0, y1, y2 }
+	}, 
+	new[] { x0, x1, x2 }
+);
+or
+IVariable[] result = x0.CompositeOperation(
+	CompositeOperationType.IsLexicographicalLessOrEqual, 
+	new LexicographicalCompareParameters
+	{
+		Pattern = new[] { y0, y1, y2 }
+	}, 
+	new[] { x1, x2 }
+);
+```
+
+## Details
+Performs lexicographical comparison. Sequence is lexicographical less or equal to the other one if they are equal or there exists j for which for all i < j element x_i is equal to y_i, and x_j < y_j;
+
+***
+
+# Is lexicographical equal
+Answers whether one Sequence of variables is lexicographical equal to the other one.
+
+## Usage
+```
+IMilpManager manager;
+IVariable x0, x1, x2;
+IVariable y0, y1, y2;
+...
+IVariable[] result = solver.CompositeOperation(
+	CompositeOperationType.IsLexicographicalEqual, 
+	new LexicographicalCompareParameters
+	{
+		Pattern = new[] { y0, y1, y2 }
+	}, 
+	new[] { x0, x1, x2 }
+);
+or
+IVariable[] result = x0.CompositeOperation(
+	CompositeOperationType.IsLexicographicalEqual, 
+	new LexicographicalCompareParameters
+	{
+		Pattern = new[] { y0, y1, y2 }
+	}, 
+	new[] { x1, x2 }
+);
+```
+
+## Details
+Performs lexicographical comparison. Sequence is lexicographical equal to the other one if they are equal.
+
+***
+
+# Is lexicographical not equal
+Answers whether one Sequence of variables is lexicographical not equal to the other one.
+
+## Usage
+```
+IMilpManager manager;
+IVariable x0, x1, x2;
+IVariable y0, y1, y2;
+...
+IVariable[] result = solver.CompositeOperation(
+	CompositeOperationType.IsLexicographicalNotEqual, 
+	new LexicographicalCompareParameters
+	{
+		Pattern = new[] { y0, y1, y2 }
+	}, 
+	new[] { x0, x1, x2 }
+);
+or
+IVariable[] result = x0.CompositeOperation(
+	CompositeOperationType.IsLexicographicalNotEqual, 
+	new LexicographicalCompareParameters
+	{
+		Pattern = new[] { y0, y1, y2 }
+	}, 
+	new[] { x1, x2 }
+);
+```
+
+## Details
+Performs lexicographical comparison. Sequence is lexicographical not equal to theother one if they are not equal.
 
 ***

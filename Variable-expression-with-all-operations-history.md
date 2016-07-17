@@ -62,30 +62,37 @@ We can see, that variable `v` is any integer, and that we don't know the source 
 Different operations have different formats. Below is a short list of operations' expressions:
 ```
 Absolute value: |variable|
-Binary negation: !variable
-Negation: -variable
 Addition: variable + variable
+Approximation: approximation(function)
+Binary negation: !variable
+Condition: variable ? variable : variable
 Conjunction: variable && variable
+Counting sort: countingSort(position: index, variable)
 Disjunction: variable || variable
 Division: variable / variable
-Equivalency: variable <==> variable
 Exclusive disjunction: variable ^ variable
+Equivalency: variable <==> variable
 Exponentiation: variable ** variable
 GCD: gcd(variable, variable)
-Is equal: variable ?= variable
+Is equal: variable ?== variable
 Is greater or equal: variable ?>= variable
 Is greater than: variable ?> variable
 Is less or equal: variable ?<= variable
 Is less than: variable ?< variable
+Is lexicographical equal: (variable, variable) ?== (variable, variable)
+Is lexicographical greater or equal: (variable, variable) ?>= (variable, variable)
+Is lexicographical greater than: (variable, variable) ?> (variable, variable)
+Is lexicographical less or equal: (variable, variable) ?<= (variable, variable)
+Is lexicographical less than: (variable, variable) ?< (variable, variable)
+Is lexicographical not equal: (variable, variable) ?!= (variable, variable)
 Is not equal: variable ?!= variable
 Material implication: variable => variable
 Maximum: max(variable, variable)
 Minimum: min(variable, variable)
 Multiplication: variable * variable
-Remainder: variable % variable
-Subtraction: variable - variable
-Condition: variable ? variable : variable
-Counting sort: countingSort(position: index, variable)
-Selection sort: selectionSort(position: index, variable)
 N-th element: nthElement(index: 0, variable)
+Negation: -variable
+Remainder: variable % variable
+Selection sort: selectionSort(position: index, variable)
+Subtraction: variable - variable
 ```

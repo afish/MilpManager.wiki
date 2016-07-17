@@ -87,6 +87,9 @@ Represents infinite value, which should be at least 16*2^IntegerWidth+1
 #####`int MaximumIntegerValue { get; }`
 Represents maximum achievable integer value (2^IntegerWidth - 1)
 
+#####`double Epsilon { get; }`
+Represents solver epsilon (precision when working with real numbers). This value is not propagated to solver's implementation, it is used only when creating constraints.
+
 #####`IVariable FromConstant(int value)`
 This method should create a variable from a constant value, set correct domain (BinaryConstantInteger for values 0 and 1, PositiveOrZeroConstantInteger for non-negative values, AnyConstantInteger for other values), set constant value, and set any name (since the variable is unnamed). You are not required to create an actual variable in your solver.
 
@@ -149,6 +152,9 @@ This method is responsible for setting composite constraint.
 
 #####`IVariable Set(CompositeConstraintType type, ICompositeConstraintParameters parameters, IVariable left, params IVariable[] variables)`
 This method is responsible for setting composite constraint with parameters.
+
+#####`IVariable MakeGoal(GoalType type, params IVariable[] variables)`
+This method accepts variable and returns new variable representing goal based on passed input. Returned variable needs to be added to goal explicitly using `AddGoal` method.
 
 As you can see, these are only basic operations. You can of course use any calculation logic you like, however, if you do not conform to contracts something wrong might happen.
 You probably notice that there is no method for solving the problem or storing it in file. In order to do that, you need to implement another interface.
