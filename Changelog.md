@@ -1,6 +1,8 @@
 # 2
 
-## 2.0.0
+## 2.0
+
+### 2.0.0 — 17.07.2016
 
 * Added `epsilon` to solvers
 * Renamed `NDifferent` to `Cardinality`
@@ -11,18 +13,26 @@
 * Added calculators for common goals
 * Modified comparison operations to support real variables
 
+***
+
 # 1
 
-## 1.5.0
+## 1.5
+
+### 1.5.0 — 23.01.2016
 
 * Modified handling of expressions
 * Added binary operations for equivalency, exclusive disjunction (XOR), and material implication
 
-## 1.4.0
+## 1.4
+
+### 1.4.0 — 14.11.2015
 
 * Added calculations on constant values
 
-## 1.3.0
+## 1.3
+
+### 1.3.0 — 13.09.2015
 
 * Added `Expression` to variable to track current values
 * Modified serialization process
@@ -30,17 +40,19 @@
 * Added handling `ConstantValue` values in variables
 * Fixed multiplication, division, and remainder operations
 
-## 1.2.0
+## 1.2
+
+### 1.2.0 — 11.09.2015
 
 * Modified projects to use .NET 4 (downgraded required framework version)
 
 ## 1.1
 
-### 1.1.1
+### 1.1.1 — 10.09.2015
 
 * Fixed domain for conjuction and disjunction
 
-### 1.1.0
+### 1.1.0 — 06.09.2015
 
 * Added counting sort
 * Renamed `Sort` to `SelectionSort`
@@ -48,37 +60,43 @@
 * Added `NDifferent` operation
 * Reimplemented composite constraints
 
+## 1.0
 
-## 1.0.0
+
+### 1.0.0 — 23.08.2015
 
 * Added name to variable
 * Fixed calculating domain in multiplication, division, and maximum
+
+***
 
 # 0
 
 ## 0.10
 
-## 0.10.3
+### 0.10.3 — 22.08.2015
 
 * Added loop calculator
 
-### 0.10.2
+### 0.10.2 — 19.08.2015
 
 * Added factorial calculator
 * Modified exponentiation to handle `0^0` as `1` and handle big numbers
 
-### 0.10.1
+### 0.10.1 — 18.08.2015
 
 * Added exponentiation
 * Fixed bug with removing duplicates when passing arguments
 
-### 0.10.0
+### 0.10.0 — 10.08.2015
 
 * Added GCD
 * Optimized absolute value calculator
 * Modified calculators to use `IMilpManager` instead of implementation
 
-## 0.9.0
+## 0.9
+
+### 0.9.0 — 08.08.2015
 
 * Created nuget package
 * First public version
