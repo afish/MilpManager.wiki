@@ -93,7 +93,7 @@ In the example: makes sure that `a` is not equal to `b` and not equal to `c`. Ac
 ***
 
 # Special Ordered Set Type 1
-Accepts set of variables and makes them Special Ordered Set Type 1 — exactly one variable in the set will have non-zero value, all other variables will be equal to zero.
+Accepts set of variables and makes them Special Ordered Set Type 1 — exactly zero or one variable in the set will have non-zero value, all other variables will be equal to zero.
 
 ## Usage
 ```
@@ -113,7 +113,7 @@ Accepts no additional options. Makes sure that all variables create Special Orde
 ***
 
 # Special Ordered Set Type 2
-Accepts set of variables and makes them Special Ordered Set Type 2 — exactly one or two variables will have non-zero value, other variables will be equal to zero. If two variables are non-zero, they will be next to each other (according to order of passed parameters).
+Accepts set of variables and makes them Special Ordered Set Type 2 — exactly zero, one, or two variables will have non-zero value, other variables will be equal to zero. If two variables are non-zero, they will be next to each other (according to order of passed parameters).
 
 ## Usage
 ```

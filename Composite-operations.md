@@ -6,6 +6,7 @@ Currently there are implemented the following composite operations:
 * Counting sort
 * Loop
 * Approximation
+* Approximation 2D
 * Is lexicographical greater or equal
 * Is lexicographical greater than
 * Is lexicographical less or equal
@@ -288,6 +289,37 @@ Example: snippet above approximates function `f(x)=2-x^2` in the range [0; 1] us
 * f(1.0) = 2 - 1^2 = 1
 Next, linear functions are calculated. First segment's ends are (0.0; 0.0) and (0.3; 1.991). Second segment's ends are (0.3; 1.991) and (0.6; 1.64). Third segment's ends are (0.6; 1.64) and (1.0; 1.0).
 Finally, constraints are added so variable `x` passed to calculator will be in range [0.0; 1.0]. Returned variable will take value approximating `2-x^2` for variable `x` from one of three segments.
+
+Accepts optional flag to restrict argument to obtain one of passed argument values.
+
+***
+
+# Approximation 2D
+Approximates two-dimensional function using linear functions in the given points
+
+## Usage
+```
+IMilpManager manager;
+IVariable x;
+IVariable y;
+...
+IEnumerable<IVariable> z = a.CompositeOperation(CompositeOperationType.Approximation2D, new Approximate2DParameters{
+	Function = (x, y) => 2 - x*x - y*y,
+	FunctionDescription = "2-x^2-y^2",
+	ArgumentsX = new []{0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0},
+	ArgumentsY = new []{0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0}
+}, y);
+or
+IEnumerable<IVariable> y = manager.CompositeOperation(CompositeOperation2DType.Approximation, new Approximate2DParameters{
+	Function = (x, y) => 2 - x*x - y*y,
+	FunctionDescription = "2-x^2-y^2",
+	ArgumentsX = new []{0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0},
+	ArgumentsY = new []{0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0}
+}, x, y);
+```
+
+## Details
+Works like Approximation but for two-dimensional functions. Accepts optional flag to restrict argument to obtain one of passed argument values.
 
 ***
 

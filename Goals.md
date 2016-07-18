@@ -9,6 +9,8 @@ Currently there are implemented the following goals:
 * Maximize
 * Maximize minimum
 * Minimize maximum
+* Maximize maximum
+* Minimize minimum
 
 ***
 
@@ -93,5 +95,49 @@ manager.AddGoal("goal", goal);
 
 ## Details
 Minimizes maximum of passed variables.
+
+***
+
+# Maximize maximum
+Creates expression for maximizing maximum of a set
+
+## Usage
+```
+IMilpManager manager;
+IVariable a;
+IVariable b;
+IVariable c;
+...
+IVariable goal = a.MakeGoal(GoalType.MaximizeMaximum, b, c);
+manager.AddGoal("goal", goal);
+or
+IVariable goal = manager.MakeGoal(GoalType.MaximizeMaximum, a, b, c);
+manager.AddGoal("goal", goal);
+```
+
+## Details
+Maximizes maximum of passed variables.
+
+***
+
+# Minimize minimum
+Creates expression for minimizing minimum of a set
+
+## Usage
+```
+IMilpManager manager;
+IVariable a;
+IVariable b;
+IVariable c;
+...
+IVariable goal = a.MakeGoal(GoalType.MinimizeMinimum, b, c);
+manager.AddGoal("goal", goal);
+or
+IVariable goal = manager.MakeGoal(GoalType.MinimizeMinimum, a, b, c);
+manager.AddGoal("goal", goal);
+```
+
+## Details
+Minimizes minimum of passed variables.
 
 ***

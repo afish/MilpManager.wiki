@@ -1,5 +1,15 @@
 # 2
 
+## 2.1
+
+### 2.1.0 — 18.07.2016
+
+* Modified SOS1 and SOS2 — they are allowed to return all variables equal to zero
+* Fixed SOS2 (passing only one variable)
+* Fixed MaxMin and MinMax goals to have real domain only when needed
+* Added MaxMax and MinMin goals
+* Added approximation of two dimensional functions using linear ones
+
 ## 2.0
 
 ### 2.0.0 — 17.07.2016
