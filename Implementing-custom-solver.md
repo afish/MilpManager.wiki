@@ -55,7 +55,7 @@ This method is called during deserialization. `o` represents object which you re
 #####`protected abstract void InternalLoadModelFromFile(string modelPath)`
 This method is called when loading problem from file. In here you only need to load problem, you can set all your internal structures in `InternalDeserialize`.
 
-###`protected abstract void InternalAddGoal(string name, IVariable operation)`
+####`protected abstract void InternalAddGoal(string name, IVariable operation)`
 Method responsible for adding goal.
 
 #####`public abstract void Solve()`
