@@ -64,6 +64,7 @@ Different operations have different formats. Below is a short list of operations
 Absolute value: |variable|
 Addition: variable + variable
 Approximation: approximation(function)
+Approximation2D: approximation2D(function)
 Binary negation: !variable
 Condition: variable ? variable : variable
 Conjunction: variable && variable
