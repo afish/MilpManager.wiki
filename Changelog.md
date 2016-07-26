@@ -2,6 +2,13 @@
 
 ## 2.1
 
+### 2.1.1 — 26.07.2016
+
+* Modified implementation of SOS1 and SOS2 — now they should work faster since they don't compare variables explicitly
+* Added XML documentation to methods
+* Added wrapper overloading operators
+* Added MakeTrue and MakeFalse to easily work with binary variables
+
 ### 2.1.0 — 18.07.2016
 
 * Modified SOS1 and SOS2 — they are allowed to return all variables equal to zero
