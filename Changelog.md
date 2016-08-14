@@ -2,6 +2,11 @@
 
 ## 2.1
 
+## 2.1.2 — 14.08.2016
+
+* Fixed domain calculation in Condition
+* Removed magic constant in Condition, using solver's epsilon
+
 ### 2.1.1 — 26.07.2016
 
 * Modified implementation of SOS1 and SOS2 — now they should work faster since they don't compare variables explicitly
