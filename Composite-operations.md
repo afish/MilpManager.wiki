@@ -130,12 +130,22 @@ IVariable c;
 LoopParameters parameters = new LoopParameters
 {
     MaxIterations = iterationsCount,
-    Body = new Func<IVariable, IVariable[], IVariable>[]
+    Body = new Func<IVariable, IVariable, IVariable, IVariable, IVariable[], IVariable>[]
     {
-        operation1,
-        operation2,
-        operation3
-    }
+        (variable, counter, isLooping, totalBound, variables) => action
+    },
+	BeforeBody = new Action<IVariable, IVariable, IVariable, IVariable, IVariable[]>[]
+	{
+		(variable, counter, isLooping, totalBound, variables) => action
+	},
+	AfterBody = new Action<IVariable, IVariable, IVariable, IVariable, IVariable[]>[]
+	{
+		(variable, counter, isLooping, totalBound, variables) => action
+	},
+	BeforeLoopAction = (variable, variables) => action,
+	AfterLoopAction = (variable, variables) => action,
+	BeforeIterationAction = (counter, isLooping, totalBound, variables) => action,
+	AfterIterationAction = (counter, isLooping, totalBound, variables) => action
 };
 ...
 IEnumerable<IVariable> argumentsAndCounter = a.CompositeOperation(CompositeOperationType.Loop, parameters, b, c);
@@ -146,11 +156,17 @@ IEnumerable<IVariable> argumentsAndCounter = manager.CompositeOperation(Composit
 ## Details
 Executes a loop with maximum specified number of iterations. Accepts any arguments as long as they conform to specified operations. Requires additional parameter with specified number of iterations and loop operations.
 
-Every operation is specified as a `Func<IVariable, IVariable[], IVariable>`. First argument is a variable representing current iteration number. Second argument is an array of current values of parameters. N-th operation acts on N-th variable and needs to return its new value after iteration.
+Every operation is specified as a `Func<IVariable, IVariable, IVariable, IVariable, IVariable[], IVariable>`. First argument is a variable representing currently modified variable. Second arguments is a variable current iteration number. Third argument is a variable representing condition whether the loop is still going on. Fourth argument is a variable representing total number of iterations performed by the loop. Fifth argument is an array of current values of parameters. N-th operation acts on N-th variable and needs to return its new value after iteration.
 
 Loop is allowed to run at most specified number of iterations, however, it might run less iterations if it gives better solution.
 
 Result is a collection of arguments and one more variable at the end, representing the loop counter.
+
+You can also specify BeforeBody and AfterBody callbacks which will run before and after performing operation on a variable in each iteration. Every callback is specified as an `Action<IVariable, IVariable, IVariable, IVariable, IVariable, IVariable[]>`, where arguments are just like for operation callbacks.
+
+You can also specify BeforeIterationAction and AfterIterationAction which will run before and after each iteration. Every callback is specified as an `Action<IVariable, IVariable, IVariable, IVariable[]>`, where first argument is a variable representing current iteration number. Second argument is a variable representing condition whether the loop is still going on. Third argument is a variable representing total number of iterations performed by the loop. Fourth argument is an array of current values of parameters.
+
+You can also specify BeforeLoopAction and  AfterLoopAction which will run before loop and after loop. Every callback is specified as an `Action<IVariable, IVariable[]>`. First argument is a variable representing total number of iterations performed by the loop. Second argument is an array of current values of parameters.
 
 ## Example: Finding closes sum of consecutive integers
 We want to sum consecutive integer `1+2+...+n` and find the sum which is as close to `19` as possible. We allow at most `10` iterations (so the total sum will not exceed `1+2+...+10`). The following code represents the solution:

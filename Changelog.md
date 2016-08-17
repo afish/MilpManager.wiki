@@ -1,5 +1,12 @@
 # 2
 
+## 2.2
+
+## 2.2.0 — 17.08.2016
+
+* Added callbacks for every phase of loop for Loop operation
+* Renamed Goals in BaseMilpManager to GoalCalculators in order to avoid name clashing with Goals in BaseMilpSolver
+
 ## 2.1
 
 ## 2.1.2 — 14.08.2016
