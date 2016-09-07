@@ -1,5 +1,14 @@
 # 2
 
+## 2.3
+
+### 2.3.0 — 07.09.2016
+
+* Modified counting sort and n-th elements to accept variables as indexes/values
+* Added Decomposition operation for decomposing number into any base (probably most useful for bases 2 and 10)
+* Added ArrayGet and ArraySet operations for modifying arrays of variables
+* Extracted wrapper to other package in order to separate responsibilities
+
 ## 2.2
 
 ## 2.2.0 — 17.08.2016
