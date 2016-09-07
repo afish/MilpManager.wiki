@@ -13,6 +13,9 @@ Currently there are implemented the following composite operations:
 * Is lexicographical less than
 * Is lexicographical equal
 * Is lexicographical not equal
+* Decomposition
+* Array get
+* Array set
 
 ***
 
@@ -44,9 +47,11 @@ IMilpManager manager;
 IVariable a;
 IVariable b;
 IVariable c;
+IVariable index1;
+IVariable index2;
 NthElementsParameters parameters = new NthElementsParameters
 {
-    Indexes = new[] { 0, 2}
+    Indexes = new[] { index1, index2}
 };
 ...
 IEnumerable<IVariable> elements = a.CompositeOperation(CompositeOperationType.NthElements, parameters, b, c);
@@ -95,6 +100,9 @@ IMilpManager manager;
 IVariable a;
 IVariable b;
 IVariable c;
+IVariable integerValueA;
+IVariable integerValueB;
+IVariable integerValueC;
 CountingSortParameters parameters = new CountingSortParameters {Values = new[]{integerValueA, integerValueB, integerValueC}};
 ...
 IEnumerable<IVariable> elements = a.CompositeOperation(CompositeOperationType.CountingSort, parameters, b, c);
@@ -536,3 +544,81 @@ IVariable[] result = x0.CompositeOperation(
 Performs lexicographical comparison. Sequence is lexicographical not equal to theother one if they are not equal.
 
 ***
+
+# Decomposition
+Decomposes non-negative integers into its form in specified base
+
+## Usage
+```
+IMilpManager manager;
+IVariable a;
+...
+IEnumerable<IVariable> decomposition = a.CompositeOperation(CompositeOperationType.Decomposition, new DecompositionParameters { Base = 3});
+or
+IEnumerable<IVariable> decomposition = manager.CompositeOperation(CompositeOperationType.Decomposition, new DecompositionParameters { Base = 3}, a);
+```
+
+## Details
+Decomposes non-negative value into digits in specified base. `decomposition.First()` is lowest digit. Operation accepts exactly one argument, non-negative integer. It requires additional parameter with specified base.
+
+***
+
+# Array get
+Gets element from an array
+
+## Usage
+```
+IMilpManager manager;
+IVariable index;
+IVariable element1;
+IVariable element2;
+IVariable element3;
+...
+IEnumerable<IVariable> element = element1.CompositeOperation(CompositeOperationType.ArrayGet, new ArrayGetParameters
+            {
+                Index = index
+            }, element2, element3)
+or
+IEnumerable<IVariable> decomposition = manager.CompositeOperation(CompositeOperationType.ArrayGet, new ArrayGetParameters
+            {
+                Index = index
+            }, element1, element2, element3)
+```
+
+## Details
+
+Returns exactly one element, and element from an array from specified index.
+
+***
+
+# Array set
+Sets element in an array
+
+## Usage
+```
+IMilpManager manager;
+IVariable index;
+IVariable value;
+IVariable element1;
+IVariable element2;
+IVariable element3;
+...
+IEnumerable<IVariable> element = element1.CompositeOperation(CompositeOperationType.ArraySet, new ArraySetParameters
+            {
+                Index = index,
+                Value = value
+            }, element2, element3)
+or
+IEnumerable<IVariable> decomposition = manager.CompositeOperation(CompositeOperationType.ArraySet, new ArraySetParameters
+            {
+                Index = index,
+                Value = value
+            }, element1, element2, element3)
+```
+
+## Details
+
+Sets element in an array at specified index. Returns new array.
+
+***
+

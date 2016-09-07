@@ -1,4 +1,4 @@
-There is an extension method called `Wrap` which converts `IVariable` to `VariableWrapper`. The latter overloads operators so you can do the following:
+Package MilpOperators wrapper provides an extension method called `Wrap` which converts `IVariable` to `VariableWrapper`. The latter overloads operators so you can do the following:
 
 * `+` is `Operation.Addition`
 * `-` is `Operation.Subtraction`

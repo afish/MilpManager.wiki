@@ -65,10 +65,13 @@ Absolute value: |variable|
 Addition: variable + variable
 Approximation: approximation(function)
 Approximation2D: approximation2D(function)
+ArrayGet: arrayGet(index: value, variables)
+ArraySet: arraySet(wantedIndex: value, value: value, inArrayIndex: value, variables)
 Binary negation: !variable
 Condition: variable ? variable : variable
 Conjunction: variable && variable
 Counting sort: countingSort(position: index, variable)
+Decomposition: decomposition(digit: index, base: value, variable)
 Disjunction: variable || variable
 Division: variable / variable
 Exclusive disjunction: variable ^ variable
@@ -96,4 +99,5 @@ Negation: -variable
 Remainder: variable % variable
 Selection sort: selectionSort(position: index, variable)
 Subtraction: variable - variable
+Unsigned magnitude decomposition: unsignedMagnitudeDecomposition(bit: index, variable)
 ```
