@@ -2,6 +2,11 @@
 
 ## 2.3
 
+### 2.3.1 — 14.09.2016
+
+* Fixed Remainder operation when only constant variables are passed
+* Fixed SOS1 and SOS2 operations to work with non-binary variables
+
 ### 2.3.0 — 07.09.2016
 
 * Modified counting sort and n-th elements to accept variables as indexes/values
