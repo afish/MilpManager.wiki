@@ -17,19 +17,19 @@ Currently there are implemented the following goals:
 # Minimize
 Creates expression for minimizing variable
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 ...
-IVariable goal = a.MakeGoal(GoalType.Minimize);
+IVariable goal = a.MakeGoal<Minimize>();
 manager.AddGoal("goal", goal);
 or
-IVariable goal = manager.MakeGoal(GoalType.Minimize, a);
+IVariable goal = manager.MakeGoal<Minimize>(a);
 manager.AddGoal("goal", goal);
 ```
 
-## Details
+### Details
 Minimizes variable.
 
 ***
@@ -37,19 +37,19 @@ Minimizes variable.
 # Maximize
 Creates expression for maximizing variable
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 ...
-IVariable goal = a.MakeGoal(GoalType.Maximize);
+IVariable goal = a.MakeGoal<Maximize>();
 manager.AddGoal("goal", goal);
 or
-IVariable goal = manager.MakeGoal(GoalType.Maximize, a);
+IVariable goal = manager.MakeGoal<Maximize>(a);
 manager.AddGoal("goal", goal);
 ```
 
-## Details
+### Details
 Maximizes variable. Please note that maximization is default mode of library (and as for now cannot be changed), so it is not required to make goal explicitly, one can just pass original variable as a goal.
 
 ***
@@ -57,21 +57,21 @@ Maximizes variable. Please note that maximization is default mode of library (an
 # Maximize minimum
 Creates expression for maximizing minimum of a set
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 IVariable c;
 ...
-IVariable goal = a.MakeGoal(GoalType.MaximizeMinimum, b, c);
+IVariable goal = a.MakeGoal<MaximizeMinimum>(b, c);
 manager.AddGoal("goal", goal);
 or
-IVariable goal = manager.MakeGoal(GoalType.MaximizeMinimum, a, b, c);
+IVariable goal = manager.MakeGoal<MaximizeMinimum>(a, b, c);
 manager.AddGoal("goal", goal);
 ```
 
-## Details
+### Details
 Maximizes minimum of passed variables.
 
 ***
@@ -79,21 +79,21 @@ Maximizes minimum of passed variables.
 # Minimize maximum
 Creates expression for minimizing maximum of a set
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 IVariable c;
 ...
-IVariable goal = a.MakeGoal(GoalType.MinimizeMaximum, b, c);
+IVariable goal = a.MakeGoal<MinimizeMaximum>(b, c);
 manager.AddGoal("goal", goal);
 or
-IVariable goal = manager.MakeGoal(GoalType.MinimizeMaximum, a, b, c);
+IVariable goal = manager.MakeGoal<MinimizeMaximum>(a, b, c);
 manager.AddGoal("goal", goal);
 ```
 
-## Details
+### Details
 Minimizes maximum of passed variables.
 
 ***
@@ -101,21 +101,21 @@ Minimizes maximum of passed variables.
 # Maximize maximum
 Creates expression for maximizing maximum of a set
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 IVariable c;
 ...
-IVariable goal = a.MakeGoal(GoalType.MaximizeMaximum, b, c);
+IVariable goal = a.MakeGoal<MaximizeMaximum>(b, c);
 manager.AddGoal("goal", goal);
 or
-IVariable goal = manager.MakeGoal(GoalType.MaximizeMaximum, a, b, c);
+IVariable goal = manager.MakeGoal<MaximizeMaximum>(a, b, c);
 manager.AddGoal("goal", goal);
 ```
 
-## Details
+### Details
 Maximizes maximum of passed variables.
 
 ***
@@ -123,21 +123,21 @@ Maximizes maximum of passed variables.
 # Minimize minimum
 Creates expression for minimizing minimum of a set
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 IVariable c;
 ...
-IVariable goal = a.MakeGoal(GoalType.MinimizeMinimum, b, c);
+IVariable goal = a.MakeGoal<MinimizeMinimum>(b, c);
 manager.AddGoal("goal", goal);
 or
-IVariable goal = manager.MakeGoal(GoalType.MinimizeMinimum, a, b, c);
+IVariable goal = manager.MakeGoal<MinimizeMinimum>(a, b, c);
 manager.AddGoal("goal", goal);
 ```
 
-## Details
+### Details
 Minimizes minimum of passed variables.
 
 ***

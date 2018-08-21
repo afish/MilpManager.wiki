@@ -78,6 +78,8 @@ Exclusive disjunction: variable ^ variable
 Equivalency: variable <==> variable
 Exponentiation: variable ** variable
 GCD: gcd(variable, variable)
+Greatest power dividing: greatestPowerDividing(variable, power = power)
+Greatest power not above: greatestPowerDividing(variable, power = power)
 Is equal: variable ?== variable
 Is greater or equal: variable ?>= variable
 Is greater than: variable ?> variable
@@ -96,8 +98,11 @@ Minimum: min(variable, variable)
 Multiplication: variable * variable
 N-th element: nthElement(index: 0, variable)
 Negation: -variable
+One hot encoding: oneHotEncoding(index: index, variable)
+RealDivision: variable // variable
 Remainder: variable % variable
 Selection sort: selectionSort(position: index, variable)
 Subtraction: variable - variable
+Truncate: truncate(variable)
 Unsigned magnitude decomposition: unsignedMagnitudeDecomposition(bit: index, variable)
 ```

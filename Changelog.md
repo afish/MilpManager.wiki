@@ -1,3 +1,27 @@
+# 3
+
+## 3.0
+
+### 3.0.0 - 09.09.2018
+
+* Reimplemented all logic to use generics instead of enums (enums are still available as an extension method to make transition easier)
+* Split solver to logic for solving and logic for persisting models
+* Added interfaces for different output formats
+* Added base calculator to make implementing new operations easier
+* Added constant values cache
+* Added settings to be able to disable expressions setting
+* Reworked variables to support interfaces and operators wrapper
+* Added constraints history to variable
+* Implemented multiplication for real variables
+* Modified unsigned magnitude decomposition to support real variables
+* Implemented division and modulo for real variables
+* Implemented real to integer cast
+* Implemented greatest power not greater than given number
+* Implemented greatest power dividing given number
+* Implemented one hot encoding
+* Added settings to solvers to allow dependency injection
+* And more...
+
 # 2
 
 ## 2.3
