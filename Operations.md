@@ -1,347 +1,353 @@
 # List
 Currently there are implemented the following operations:
+* Absolute value
 * Addition
-* Negation
-* Subtraction
-* Multiplication
+* Binary negation
+* Conjunction
+* Different values count
+* Disjunction
 * Division
-* Remainder
+* Equivalency
+* Exclusive disjunction
 * Exponentiation
 * Factorial
-* Conjunction
-* Disjunction
-* Binary negation
-* Equivalency
-* Material implication
-* Exclusive disjunction
+* GCD
+* Greatest power dividing variable
+* Greatest power not above variable
+* Is equal
 * Is greater or equal
 * Is greater than
 * Is less or equal
 * Is less than
-* Is equal
 * Is not equal
+* Material implication
 * Maximum
 * Minimum
-* Absolute value
-* GCD
-* Different values count
+* Multiplication
+* Negation
+* Real division
+* Remainder
+* Subtraction
+* Truncation
+
+***
+
+
+# Absolute value
+Calculates absolute value of a variable
+
+### Usage
+```
+IMilpManager manager;
+IVariable a;
+...
+a.Operation<AbsoluteValue>();
+or
+manager.Operation<AbsoluteValue>(a);
+```
+
+### Details
+Accepts exactly one argument. Calculates absolute value of provided variable, makes assumption about maximum possible value. See [Absolute value, maximum, minimum](https://blog.adamfurmanek.pl/2015/09/19/ilp-part-5/)
 
 ***
 
 # Addition
 Sums variables
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 ...
-a.Operation(OperationType.Addition, b);
+a.Operation<Addition>(b);
 or
-manager.Operation(OperationType.Addition, a, b);
+manager.Operation<Addition>(a, b);
 ```
 
-## Details
+### Details
 Sums variables. Works for all variables, requires at least one argument.
 
 ***
 
 
-# Negation
-Negates variable
+# Binary negation
+Negates binary variable
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 ...
-a.Operation(OperationType.Negation);
+a.Operation<BinaryNegation>();
 or
-manager.Operation(OperationType.Negation, a);
+manager.Operation<BinaryNegation>(a);
 ```
 
-## Details
-Negates a variable (changes its sign). Works for all variables, requires exactly one argument.
+### Details
+Negates binary variable. See [Boolean algebra](https://blog.adamfurmanek.pl/2015/08/22/ilp-part-1/)
 
 ***
 
+# Conjunction
+Calculates conjunction of binary variables
 
-# Subtraction
-Subtracts two variables
-
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 ...
-a.Operation(OperationType.Subtraction, b);
+a.Operation<Conjunction>(b);
 or
-manager.Operation(OperationType.Subtraction, a, b);
+manager.Operation<Conjunction>(a, b);
 ```
 
-## Details
-Subtracts two variables, works for all variables. Requires exactly two arguments.
+### Details
+Calculates conjunction of binary variables. See [Boolean algebra](https://blog.adamfurmanek.pl/2015/08/22/ilp-part-1/)
 
 ***
 
 
-# Multiplication
-Multiplies variables
+# Different values count
+Returns number of different values within provided arguments
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 ...
-a.Operation(OperationType.Multiplication, b);
+a.Operation<DifferentValuesCount>(b);
 or
-manager.Operation(OperationType.Multiplication, a, b);
+manager.Operation<DifferentValuesCount>(a, b);
 ```
 
-## Details
-Multiplies variables. Accepts the following sets of at least one variable:
+### Details
+Calculates number of different values within provided arguments. Makes assumption about highest possible value. See [Basic set operations](https://blog.adamfurmanek.pl/2015/11/28/ilp-part-15/)
 
-* All variables are constants — exact value is calculated using multiplication by constant provided by the solver implementation
-* All variables are binary variables — conjunction is used to calculate exact value
-* At most one variable is not constant — exact value is calculated using multiplication by constant provided by the solver implementation
-* All variables are integers — multiplies integers using Unsigned magnitude decomposition and Minimum operation
-
-The last case can give incorrect result: it uses solver's integer width in order to estimate highest possible value so it is prone to overflow. See [Multiplication](https://blog.adamfurmanek.pl/2015/08/29/ilp-part-2/), [Faster multiplication](https://blog.adamfurmanek.pl/2015/09/26/ilp-part-6/), and [Multiplication of negative numbers](https://blog.adamfurmanek.pl/2015/10/03/ilp-part-7/)
+***
 
 
+# Disjunction
+Calculates disjunction of binary variables
+
+### Usage
+```
+IMilpManager manager;
+IVariable a;
+IVariable b;
+...
+a.Operation<Disjunction>(b);
+or
+manager.Operation<Disjunction>(a, b);
+```
+
+### Details
+Calculates disjunction of binary variables. See [Boolean algebra](https://blog.adamfurmanek.pl/2015/08/22/ilp-part-1/)
 
 ***
 
 
 # Division
-Divides variables
+Performs integer division.
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 ...
-a.Operation(OperationType.Division, b);
+a.Operation<Division>(b);
 or
-manager.Operation(OperationType.Division, a, b);
+manager.Operation<Division>(a, b);
 ```
 
-## Details
+### Details
 Divides exactly two variables. Accepts the following input:
 
 * Second parameter is constant — in that case solver uses division by constant provided by the solver implementation (which might come down to multiplication by constant)
-* All arguments are non-negative integers — in that case solver calculates the result using multiplication, see [Division, remainder, exponentitation, roots](https://blog.adamfurmanek.pl/2015/09/05/ilp-part-3/)
+* Otherwise solver calculates the result using multiplication, see [Division, remainder, exponentiation, roots](https://blog.adamfurmanek.pl/2015/09/05/ilp-part-3/)
 
-Divide by 0 is not supported, solver might return infeasible solution.
-
-
-***
-
-# Remainder
-Calculates division remainder
-
-## Usage
-```
-IMilpManager manager;
-IVariable a;
-IVariable b;
-...
-a.Operation(OperationType.Remainder, b);
-or
-manager.Operation(OperationType.Remainder, a, b);
-```
-
-## Details
-Divides exactly two variables and returns remainder. Accepts the same input as division.
-
-
+Division by 0 is not supported, solver might return infeasible solution.
 
 ***
 
-# Exponentiation
-Calculates exponentiation of two variables
-
-## Usage
-```
-IMilpManager manager;
-IVariable a;
-IVariable b;
-...
-a.Operation(OperationType.Exponentiation, b);
-or
-manager.Operation(OperationType.Exponentiation, a, b);
-```
-
-## Details
-Raises `a` to the power of `b`. Accepts exactly two arguments. Calculates result when all variables are constant, or when all are non-negative integers. Defines `0` to the power of `0` as `1`. See [Exponentiation](https://blog.adamfurmanek.pl/2015/11/07/ilp-part-12/)
-
-
-
-***
-
-# Factorial
-Calculates factorial
-
-## Usage
-```
-IMilpManager manager;
-IVariable a;
-...
-a.Operation(OperationType.Factorial);
-or
-manager.Operation(OperationType.Factorial, a);
-```
-
-## Details
-Calculates factorial of a variable. It makes assumption about biggest possible result, accepts exactly one non-negative integer. See [Factorial](https://blog.adamfurmanek.pl/2015/11/14/ilp-part-13/)
-
-
-
-***
-# Conjunction
-Calculates conjunction of binary variables
-
-## Usage
-```
-IMilpManager manager;
-IVariable a;
-IVariable b;
-...
-a.Operation(OperationType.Conjunction, b);
-or
-manager.Operation(OperationType.Conjunction, a, b);
-```
-
-## Details
-Calculates conjunction of binary variables. See [Boolean algebra](https://blog.adamfurmanek.pl/2015/08/22/ilp-part-1/)
-
-
-
-***
-
-# Disjunction
-Calculates disjunction of binary variables
-
-## Usage
-```
-IMilpManager manager;
-IVariable a;
-IVariable b;
-...
-a.Operation(OperationType.Disjunction, b);
-or
-manager.Operation(OperationType.Disjunction, a, b);
-```
-
-## Details
-Calculates disjunction of binary variables. See [Boolean algebra](https://blog.adamfurmanek.pl/2015/08/22/ilp-part-1/)
-
-
-
-***
-
-# Binary negation
-Negates binary variable
-
-## Usage
-```
-IMilpManager manager;
-IVariable a;
-...
-a.Operation(OperationType.BinaryNegation);
-or
-manager.Operation(OperationType.BinaryNegation, a);
-```
-
-## Details
-Negates binary variable. See [Boolean algebra](https://blog.adamfurmanek.pl/2015/08/22/ilp-part-1/)
-
-
-
-***
 
 # Equivalency
 Calculates equivalency of binary variables 
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 ...
-a.Operation(OperationType.Equivalency, b);
+a.Operation<Equivalency>(b);
 or
-manager.Operation(OperationType.Equivalency, a, b);
+manager.Operation<Equivalency>(a, b);
 ```
 
-## Details
+### Details
 Calculates equivalency of binary variables. See [Boolean algebra](https://blog.adamfurmanek.pl/2015/08/22/ilp-part-1/). Returns `true` when all arguments all equal.
 
 
 
 ***
 
-# Material implication
-Calculates material implication of binary variables 
-
-## Usage
-```
-IMilpManager manager;
-IVariable a;
-IVariable b;
-...
-a.Operation(OperationType.MaterialImplication, b);
-or
-manager.Operation(OperationType.MaterialImplication, a, b);
-```
-
-## Details
-Calculates material implication of binary variables. See [Boolean algebra](https://blog.adamfurmanek.pl/2015/08/22/ilp-part-1/). Returns `false` when first argument is `true` and second is `false`, otherwise returns `true`. Accepts exactly two binary variables.
-
-
-
-***
 
 # Exclusive disjunction
 Calculates exclusive disjunction of binary variables 
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 ...
-a.Operation(OperationType.ExclusiveDisjunction, b);
+a.Operation<ExclusiveDisjunction>(b);
 or
-manager.Operation(OperationType.ExclusiveDisjunction, a, b);
+manager.Operation<ExclusiveDisjunction>(a, b);
 ```
 
-## Details
+### Details
 Calculates exclusive disjunction of binary variables. See [Boolean algebra](https://blog.adamfurmanek.pl/2015/08/22/ilp-part-1/). Returns `true` when there is odd number of `true` arguments passed.
 
+***
+
+
+# Exponentiation
+Calculates exponentiation of two variables
+
+### Usage
+```
+IMilpManager manager;
+IVariable a;
+IVariable b;
+...
+a.Operation<Exponentiation>(b);
+or
+manager.Operation<Exponentiation>(a, b);
+```
+
+### Details
+Raises `a` to the power of `b`. Accepts exactly two arguments. Calculates result when all variables are constant, or when all are non-negative integers. Defines `0` to the power of `0` as `1`. See [Exponentiation](https://blog.adamfurmanek.pl/2015/11/07/ilp-part-12/)
+
+***
+
+
+# Factorial
+Calculates factorial
+
+### Usage
+```
+IMilpManager manager;
+IVariable a;
+...
+a.Operation<Factorial>();
+or
+manager.Operation<Factorial>(a);
+```
+
+### Details
+Calculates factorial of a variable. It makes assumption about biggest possible result, accepts exactly one non-negative integer. See [Factorial](https://blog.adamfurmanek.pl/2015/11/14/ilp-part-13/)
+
+***
+
+# GCD
+Calculates GCD (Greatest Common Divisor, HCF, Highest Common Factor)
+
+### Usage
+```
+IMilpManager manager;
+IVariable a;
+IVariable b;
+...
+a.Operation<GCD>(b);
+or
+manager.Operation<GCD>(a, b);
+```
+
+### Details
+Accepts exactly two non-negative integer arguments. Calculates GCD of provided variables. See [Multiple and GCD](https://blog.adamfurmanek.pl/2015/10/10/ilp-part-8/)
+
+***
+
+# Greatest power dividing variable
+Calculates greatest power dividing variable
+
+### Usage
+```
+IMilpManager manager;
+IVariable a;
+IVariable b;
+...
+a.Operation<GreatestPowerDividing>(b);
+or
+manager.Operation<GreatestPowerDividing>(a, b);
+```
+
+### Details
+Accepts exactly two non-negative integers, second must be a non-zero constant. Calculates greatest  power of second argument dividing first argument.
+
+***
+
+# Greatest power not above variable
+Calculates greatest power dividing variable
+
+### Usage
+```
+IMilpManager manager;
+IVariable a;
+IVariable b;
+...
+a.Operation<GreatestPowerNotAbove>(b);
+or
+manager.Operation<GreatestPowerNotAbove>(a, b);
+```
+
+### Details
+Accepts exactly two non-negative variables, second must be a constant integer. Calculates greatest  power of second argument not greater than the first argument. If first argument is 0, operation returns 0.
+
+***
+
+
+# Is equal
+Compares two variables
+
+### Usage
+```
+IMilpManager manager;
+IVariable a;
+IVariable b;
+...
+a.Operation<IsEqual>(b);
+or
+manager.Operation<IsEqual>(a, b);
+```
+
+### Details
+Accepts exactly two arguments. Returns true when `a` is equal to `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value. Uses solver epsilon to compare real numbers only when needed.
 
 
 ***
 
+
 # Is greater or equal
 Compares two variables
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 ...
-a.Operation(OperationType.IsGreaterOrEqual, b);
+a.Operation<IsGreaterOrEqual>(b);
 or
-manager.Operation(OperationType.IsGreaterOrEqual, a, b);
+manager.Operation<IsGreaterOrEqual>(a, b);
 ```
 
-## Details
+### Details
 Accepts exactly two arguments. Returns true when `a` is greater or equal than `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value. Uses solver epsilon to compare real numbers only when needed.
 
 
@@ -351,18 +357,18 @@ Accepts exactly two arguments. Returns true when `a` is greater or equal than `b
 # Is greater than
 Compares two variables
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 ...
-a.Operation(OperationType.IsGreaterThan, b);
+a.Operation<IsGreaterThan>(b);
 or
-manager.Operation(OperationType.IsGreaterThan, a, b);
+manager.Operation<IsGreaterThan>(a, b);
 ```
 
-## Details
+### Details
 Accepts exactly two arguments. Returns true when `a` is greater than `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value. Uses solver epsilon to compare real numbers only when needed.
 
 
@@ -372,18 +378,18 @@ Accepts exactly two arguments. Returns true when `a` is greater than `b`. See [C
 # Is less or equal
 Compares two variables
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 ...
-a.Operation(OperationType.IsLessOrEqual, b);
+a.Operation<IsLessOrEqual>(b);
 or
-manager.Operation(OperationType.IsLessOrEqual, a, b);
+manager.Operation<IsLessOrEqual>(a, b);
 ```
 
-## Details
+### Details
 Accepts exactly two arguments. Returns true when `a` is less or equal than `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value. Uses solver epsilon to compare real numbers only when needed.
 
 
@@ -393,168 +399,230 @@ Accepts exactly two arguments. Returns true when `a` is less or equal than `b`. 
 # Is less than
 Compares two variables
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 ...
-a.Operation(OperationType.IsLessThan, b);
+a.Operation<IsLessThan>(b);
 or
-manager.Operation(OperationType.IsLessThan, a, b);
+manager.Operation<IsLessThan>(a, b);
 ```
 
-## Details
+### Details
 Accepts exactly two arguments. Returns true when `a` is less than `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value. Uses solver epsilon to compare real numbers only when needed.
 
 
 
 ***
 
-# Is equal
-Compares two variables
-
-## Usage
-```
-IMilpManager manager;
-IVariable a;
-IVariable b;
-...
-a.Operation(OperationType.IsEqual, b);
-or
-manager.Operation(OperationType.IsEqual, a, b);
-```
-
-## Details
-Accepts exactly two arguments. Returns true when `a` is equal to `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value. Uses solver epsilon to compare real numbers only when needed.
-
-
-
-***
 
 # Is not equal
 Compares two variables
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 ...
-a.Operation(OperationType.IsNotEqual, b);
+a.Operation<IsNotEqual>(b);
 or
-manager.Operation(OperationType.IsNotEqual, a, b);
+manager.Operation<IsNotEqual>(a, b);
 ```
 
-## Details
+### Details
 Accepts exactly two arguments. Returns true when `a` is not equal to `b`. See [Comparisons](https://blog.adamfurmanek.pl/2015/09/12/ilp-part-4/). Makes assumption about maximum possible value. Uses solver epsilon to compare real numbers only when needed.
 
+***
 
+
+# Material implication
+Calculates material implication of binary variables 
+
+### Usage
+```
+IMilpManager manager;
+IVariable a;
+IVariable b;
+...
+a.Operation<MaterialImplication>(b);
+or
+manager.Operation<MaterialImplication>(a, b);
+```
+
+### Details
+Calculates material implication of binary variables. See [Boolean algebra](https://blog.adamfurmanek.pl/2015/08/22/ilp-part-1/). Returns `false` when first argument is `true` and second is `false`, otherwise returns `true`. Accepts exactly two binary variables.
 
 ***
+
+
 
 # Maximum
 Calculates maximum of variables
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 ...
-a.Operation(OperationType.Maximum, b);
+a.Operation<Maximum>(b);
 or
-manager.Operation(OperationType.Maximum, a, b);
+manager.Operation<Maximum>(a, b);
 ```
 
-## Details
+### Details
 Accepts at least two arguments. Calculates maximum of provided variables, makes assumption about maximum possible value. See [Absolute value, maximum, minimum](https://blog.adamfurmanek.pl/2015/09/19/ilp-part-5/)
 
-
-
 ***
+
+
 
 # Minimum
 Calculates minimum of variables
 
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 ...
-a.Operation(OperationType.Minimum, b);
+a.Operation<Minimum>(b);
 or
-manager.Operation(OperationType.Minimum, a, b);
+manager.Operation<Minimum>(a, b);
 ```
 
-## Details
+### Details
 Accepts at least two arguments. Calculates minimum of provided variables, makes assumption about maximum possible value. See [Absolute value, maximum, minimum](https://blog.adamfurmanek.pl/2015/09/19/ilp-part-5/)
 
-
-
 ***
 
-# Absolute value
-Calculates absolute value of a variable
 
-## Usage
-```
-IMilpManager manager;
-IVariable a;
-...
-a.Operation(OperationType.AbsoluteValue);
-or
-manager.Operation(OperationType.AbsoluteValue, a);
-```
+# Multiplication
+Multiplies variables
 
-## Details
-Accepts exactly one argument. Calculates absolute value of provided variable, makes assumption about maximum possible value. See [Absolute value, maximum, minimum](https://blog.adamfurmanek.pl/2015/09/19/ilp-part-5/)
-
-
-
-***
-
-# GCD
-Calculates GCD (Greatest Common Divisor, HCF, Highest Common Factor)
-
-## Usage
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 ...
-a.Operation(OperationType.GCD, b);
+a.Operation<Multiplication>(b);
 or
-manager.Operation(OperationType.GCD, a, b);
+manager.Operation<Multiplication>(a, b);
 ```
 
-## Details
-Accepts exactly two non-negative integer arguments. Calculates GCD of provided variables. See [Multiple and GCD](https://blog.adamfurmanek.pl/2015/10/10/ilp-part-8/)
+### Details
+Multiplies variables. Accepts the following sets of at least one variable:
 
+* All variables are constants — exact value is calculated using multiplication by constant provided by the solver implementation
+* All variables are binary variables — conjunction is used to calculate exact value
+* At most one variable is not constant — exact value is calculated using multiplication by constant provided by the solver implementation
+* Otherwise multiplies variables using Unsigned magnitude decomposition and Minimum operation
+
+The last case can give incorrect result: it uses solver's integer width in order to estimate highest possible value so it is prone to overflow. See [Multiplication](https://blog.adamfurmanek.pl/2015/08/29/ilp-part-2/), [Faster multiplication](https://blog.adamfurmanek.pl/2015/09/26/ilp-part-6/), and [Multiplication of negative numbers](https://blog.adamfurmanek.pl/2015/10/03/ilp-part-7/). Since this uses decomposition, it can give incorrect results for real variables.
 
 
 ***
 
+# Negation
+Negates variable
 
-# Different values count
-Returns number of different values within provided arguments
+### Usage
+```
+IMilpManager manager;
+IVariable a;
+...
+a.Operation<Negation>();
+or
+manager.Operation<Negation>(a);
+```
 
-## Usage
+### Details
+Negates a variable (changes its sign). Works for all variables, requires exactly one argument.
+
+***
+
+# Real division
+Performs real division
+
+### Usage
 ```
 IMilpManager manager;
 IVariable a;
 IVariable b;
 ...
-a.Operation(OperationType.DifferentValuesCount, b);
+a.Operation<RealDivision>(b);
 or
-manager.Operation(OperationType.DifferentValuesCount, a, b);
+manager.Operation<RealDivision>(a, b);
 ```
 
-## Details
-Calculates number of different values within provided arguments. Makes assumption about highest possible value. See [Basic set operations](https://blog.adamfurmanek.pl/2015/11/28/ilp-part-15/)
+### Details
+Divides exactly two variables. Accepts the following input:
 
+* Second parameter is constant — in that case solver uses division by constant provided by the solver implementation (which might come down to multiplication by constant)
+* Otherwise solver calculates the result using multiplication, see [Division, remainder, exponentiation, roots](https://blog.adamfurmanek.pl/2015/09/05/ilp-part-3/)
 
+Division by 0 is not supported, solver might return infeasible solution.
 
 ***
 
+
+# Remainder
+Calculates division remainder
+
+### Usage
+```
+IMilpManager manager;
+IVariable a;
+IVariable b;
+...
+a.Operation<Remainder>(b);
+or
+manager.Operation<Remainder>(a, b);
+```
+
+### Details
+Divides exactly two variables and returns remainder. Accepts the same input as division.
+
+***
+
+# Subtraction
+Subtracts two variables
+
+### Usage
+```
+IMilpManager manager;
+IVariable a;
+IVariable b;
+...
+a.Operation<Subtraction>(b);
+or
+manager.Operation<Subtraction>(a, b);
+```
+
+### Details
+Subtracts two variables, works for all variables. Requires exactly two arguments.
+
+***
+
+# Truncation
+Truncates variable to nearest integer towards zero
+
+### Usage
+```
+IMilpManager manager;
+IVariable a;
+IVariable b;
+...
+a.Operation<Truncation>(b);
+or
+manager.Operation<Truncation>(a, b);
+```
+
+### Details
+Returns nearest integer with not greater absolute value. For integers returns arguments, for reals performs calculations.
+
+***
