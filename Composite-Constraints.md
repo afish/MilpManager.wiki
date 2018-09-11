@@ -4,6 +4,7 @@ Composite constraints represent constraints requiring additional settings. Most 
 Currently there are implemented the following composite constraints:
 * All different
 * Cardinality
+* Composite
 * From set
 * Not from set
 * Special Ordered Set Type 1
@@ -49,6 +50,24 @@ manager.Set<Cardinality>(parameters, a, b, c);
 
 ### Details
 Accepts parameters of type `CardinalityParameters` representing the number of different values. Makes sure that in the solution there are exactly `N` different values
+
+***
+
+# Composite
+Accepts one value and makes sure that its absolute value is a composite integer.
+
+### Usage
+```
+IMilpManager manager;
+IVariable a;
+...
+a.Set<Composite>(a);
+or
+manager.Set<Composite>(a);
+```
+
+### Details
+Accepts no additional parameters.
 
 ***
 
